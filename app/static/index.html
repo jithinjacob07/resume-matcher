@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Matcher</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Resume Matcher</h1>
+    <p>Paste a job description, add your resume, and see how well they match, which required skills are missing, and what to fix.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="form">
+    <section>
+      <h2>Your resume</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-mode="file" role="tab">Upload file</button>
+        <button type="button" class="tab" data-mode="text" role="tab">Paste text</button>
+      </div>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.docx,.txt">
+        <span id="fileLabel">Choose a PDF, DOCX or TXT (max 5 MB)</span>
+      </label>
+      <textarea id="resumeText" rows="12" placeholder="Paste your resume text" hidden></textarea>
+    </section>
+    <section>
+      <h2>Job description</h2>
+      <textarea id="job" rows="15" required placeholder="Paste the full job description, including any 'nice to have' section"></textarea>
+    </section>
+    <div class="actions">
+      <button type="submit" id="go">Check match</button>
+      <p id="error" class="error" role="alert"></p>
+    </div>
+  </form>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="scorecard">
+      <div class="ring" id="ring"><span id="score">0</span></div>
+      <div>
+        <h2 id="verdict"></h2>
+        <p class="muted">Skill coverage <b id="coverage"></b> · Wording similarity <b id="similarity"></b></p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h3>Required skills you have</h3><ul class="chips ok" id="matched_required"></ul></div>
+      <div><h3>Required skills missing</h3><ul class="chips miss" id="missing_required"></ul></div>
+      <div><h3>Nice-to-haves you have</h3><ul class="chips ok" id="matched_optional"></ul></div>
+      <div><h3>Nice-to-haves missing</h3><ul class="chips soft" id="missing_optional"></ul></div>
+    </div>
+    <h3>What to do next</h3>
+    <ul id="suggestions" class="tips"></ul>
+    <h3>Other skills on your resume</h3>
+    <ul class="chips" id="extra_skills"></ul>
+  </section>
+</main>
+<footer class="wrap muted">Built by Jithin Jacob Mathew · FastAPI + scikit-learn</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
