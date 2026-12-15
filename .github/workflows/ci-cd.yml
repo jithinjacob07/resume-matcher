@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t resume-matcher:${{ github.sha }} .
       - name: Scan for critical vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           image-ref: resume-matcher:${{ github.sha }}
           severity: CRITICAL
